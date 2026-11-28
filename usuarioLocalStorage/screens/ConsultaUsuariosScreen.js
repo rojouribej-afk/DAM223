@@ -1,17 +1,21 @@
-import React from 'react';
+import React, { useState, useCallback }  from 'react';
 import {SafeAreaView,View,Text,FlatList,StyleSheet, Pressable}
 from 'react-native';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { obtenerUsuarios } from '../services/usuariosService';
 
 export default function ConsultaUsuariosScreen() {
 
-  const usuarios = [
-    { id: '1', nombre: 'Cecilia Amenabar', edad: 18 },
-    { id: '2', nombre: 'Jesus Rojo', edad: 19 },
-    { id: '3', nombre: 'Luis Spinetta', edad: 25 },
-    { id: '4', nombre: 'Gustavo Cerati', edad: 21 },
-    { id: '5', nombre: 'Maria Martínez', edad: 28 },
-  ];
+const [usuarios, setUsuarios] = useState([]);
+
+useFocusEffect(
+  useCallback(() => {
+    const cargar = async () => {
+      setUsuarios(await obtenerUsuarios());
+    };
+    cargar();
+  }, [])
+);
 
   const renderTarjeta = ({ item }) => (
 
@@ -47,6 +51,7 @@ export default function ConsultaUsuariosScreen() {
         renderItem={renderTarjeta}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: 20 }}
+        ListEmptyComponent={<Text style={styles.info}>No hay usuarios registrados.</Text>}
       />
 
     </SafeAreaView>

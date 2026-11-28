@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { SafeAreaView,View,Text,StyleSheet,Pressable,Modal,} from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
+import { eliminarUsuario } from '../services/usuariosService';
 
 
 export default function DetalleUsuarioScreen() {
@@ -16,6 +17,7 @@ export default function DetalleUsuarioScreen() {
             params:{id:id, nombre:nombre, edad:edad}
         })
     }
+    
 
 
    // Estado para mostrar u ocultar el modal
@@ -23,10 +25,11 @@ export default function DetalleUsuarioScreen() {
 
 
   // Confirmar la eliminación
-  const confirmarEliminacion = () => {
-    console.log('Eliminar usuario:', id);
-    setModalVisible(false);
-  };
+const confirmarEliminacion = async () => {
+  await eliminarUsuario(id);
+  setModalVisible(false);
+  router.dismissAll(); 
+};
 
 
   return (
