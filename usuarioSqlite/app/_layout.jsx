@@ -11,7 +11,7 @@ export default function RootLayout() {
 
       <Stack.Screen
       name="detalle"
-      options={{title: "Detalle de Usauario"}} //la iniciamos en falso para q sea navegacion secundaria
+      options={{title: "Detalle de Usuario"}} //la iniciamos en falso para q sea navegacion secundaria
       />
 
       <Stack.Screen

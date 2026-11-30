@@ -1,4 +1,4 @@
-import AltaUsuariosScreen from '../../screens/AltaUsuariosScreen';
+import AltaUsuariosScreen from '../../database/screens/AltaUsuariosScreen';
 
 
 export default function alta() {

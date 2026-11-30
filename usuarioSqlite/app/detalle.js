@@ -1,4 +1,4 @@
-import DetalleUsuarioScreen from '../screens/DetalleUsuarioScreen';
+import DetalleUsuarioScreen from '../database/screens/DetalleUsuarioScreen';
 
 
 export default function detalle() {

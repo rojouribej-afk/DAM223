@@ -1,17 +1,8 @@
-import React, { useState, useEffect } from 'react';
-
-import AltaUsuariosScreen from './screens/AltaUsuariosScreen';
-import ConsultaUsuariosScreen from './screens/ConsultaUsuariosScreen';
-
-
+import AltaUsuariosScreen from './database/screens/AltaUsuariosScreen';
 
 export default function App() {
-
   return(
-
-    <AltaUsuariosScreen></AltaUsuariosScreen>
-
+    <AltaUsuariosScreen />
   );
-
 }
 

@@ -1,4 +1,4 @@
-import ActualizarUsuarioScreen from '../screens/ActualizarUsuarioScreen';
+import ActualizarUsuarioScreen from '../database/screens/ActualizarUsuarioScreen';
 
 
 export default function actualiza() {
